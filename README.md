@@ -8,7 +8,7 @@ The glossary functions as a **semantic alignment tool**. It supports consistency
 
 The first published pool contains **73 terms** selected according to their relevance to the project objectives, their recurrence in project documentation and discussions, and their potential ambiguity across disciplinary contexts. Particular attention was given to foundational, methodological, and cross-domain concepts that require harmonisation.
 
-For the first release, terms include definitions and lexicalisations in **English** and **Italian**. Additional languages and terms are planned for future releases. See: `[INSERT LINK TO ROADMAP OR ISSUE TRACKER]`.
+For the first release, terms include definitions and lexicalisations in **English** and **Italian**. The working CSV also includes French terms and definitions imported from the expert-validation sheet for review and inclusion in a future release. Additional languages and terms are planned for future releases. See: `[INSERT LINK TO ROADMAP OR ISSUE TRACKER]`.
 
 The terms were first gathered in a working spreadsheet and collaboratively validated by project members. The spreadsheet was then transformed into a SKOS model and converted into a Turtle `.ttl` file for publication.
 
