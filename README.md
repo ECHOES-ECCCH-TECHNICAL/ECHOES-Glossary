@@ -28,6 +28,8 @@ The core SKOS elements used in the model are:
 | Definition source URL | `dcterms:source`      | Source of the English definition                                 |
 | Italian term          | `skos:prefLabel @it`  | Preferred label of the concept in Italian                        |
 | Italian definition    | `skos:definition @it` | Definition of the concept in Italian                             |
+| French term           | `skos:prefLabel @fr`  | Preferred label of the concept in french                         |
+| French definition     | `skos:definition @fr` | Definition of the concept in french                              |
 | Type of term          | `skos:broader`        | Broader semantic category used to organise the concept hierarchy |
 
 Source attribution is handled through `dcterms:source`. The source of the term and the source of the definition are kept distinct in the working spreadsheet and then concatenated in the RDF output to ensure traceability and transparency.
@@ -247,11 +249,3 @@ The glossary is modelled using SKOS, the W3C Simple Knowledge Organisation Syste
 
 Publication is supported through the SKOSMOS platform and the SKOSMOS instance maintained by the CNR Institute for Computational Linguistics “A. Zampolli” (CNR-ILC), executive member of CLARIN-IT: https://vocabs.ilc4clarin.ilc.cnr.it/skosmos/en/
 
-### Working CSV columns
-
-The working CSV matches the expert-validation sheet, in this order:
-
-| ConceptID | Term EN | Definition EN | Term source | Definition source | Term IT | Definition IT | Term FR | Definition FR | Category |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-The conversion script maps these readable column names to SKOS properties during export.
