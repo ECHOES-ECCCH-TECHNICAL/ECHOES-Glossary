@@ -246,3 +246,12 @@ The ECHOES Glossary was developed within the ECHOES project through collaborativ
 The glossary is modelled using SKOS, the W3C Simple Knowledge Organisation System.
 
 Publication is supported through the SKOSMOS platform and the SKOSMOS instance maintained by the CNR Institute for Computational Linguistics “A. Zampolli” (CNR-ILC), executive member of CLARIN-IT: https://vocabs.ilc4clarin.ilc.cnr.it/skosmos/en/
+
+### Working CSV columns
+
+The working CSV matches the expert-validation sheet, in this order:
+
+| ConceptID | Term EN | Definition EN | Term source | Definition source | Term IT | Definition IT | Term FR | Definition FR | Category |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+The conversion script maps these readable column names to SKOS properties during export.

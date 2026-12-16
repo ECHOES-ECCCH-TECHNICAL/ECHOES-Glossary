@@ -31,17 +31,17 @@ class Concept:
 
 
 HEADER_ALIASES = {
-    "label_en": {"skos:preflabel@en"},
-    "definition_en": {"skos:definition@en"},
-    "term_source": {"dcterms:sourcepart1"},
-    "definition_source": {"dcterms:sourcepart2"},
+    "label_en": {"skos:preflabel@en", "termen"},
+    "definition_en": {"skos:definition@en", "definitionen"},
+    "term_source": {"dcterms:sourcepart1", "termsource"},
+    "definition_source": {"dcterms:sourcepart2", "definitionsource"},
     # The working CSV currently contains the typo "prefeLabel".
-    "label_it": {"skos:preflabel@it", "skos:prefelabel@it"},
-    "definition_it": {"skos:definition@it"},
-    "label_fr": {"skos:preflabel@fr"},
-    "definition_fr": {"skos:definition@fr"},
+    "label_it": {"termit", "skos:preflabel@it", "skos:prefelabel@it"},
+    "definition_it": {"skos:definition@it", "definitionit"},
+    "label_fr": {"skos:preflabel@fr", "termfr"},
+    "definition_fr": {"skos:definition@fr", "definitionfr"},
     # Each row contains its broader/top-level category despite the current header name.
-    "category": {"skos:hastopconcept", "skos:broader"},
+    "category": {"category", "skos:hastopconcept", "skos:broader"},
 }
 
 
