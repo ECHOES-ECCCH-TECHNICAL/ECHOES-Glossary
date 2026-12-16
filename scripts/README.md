@@ -20,7 +20,7 @@ The converter:
 
 - recognizes the current multiline CSV headers, including the existing `skos:prefeLabel@it` typo;
 - maps each row to a `skos:Concept`;
-- writes English and Italian preferred labels and definitions with language tags;
+- writes English, Italian, and French preferred labels and definitions with language tags;
 - combines the two source columns into a textual `dct:source` value;
 - links each concept to its top-level category with `skos:broader`;
 - generates each category as a SKOS top concept with `skos:narrower` links;
@@ -78,3 +78,20 @@ The historical path was:
 ```text
 Excel workbook -> xls2SKOS.py -> YAML -> YAML2RDFTutle.py -> Turtle
 ```
+
+## French working translations
+
+`working_version.csv` includes `concept_id`, `skos:prefLabel@fr`, and
+`skos:definition@fr`. French text and IDs were imported on 2026-12-16 from
+columns A, H, and I of the [expert validation hub](https://docs.google.com/spreadsheets/d/1z8QuSr2-oHd7D2HM5Ka1ayLezuBYeOCZC1gf8OLFoy4/edit),
+`Glossary Validation` tab. All 81 concepts were matched uniquely by their
+trimmed, case-insensitive English labels after confirming agreement of all
+seven existing fields. Future imports should match by `concept_id`.
+
+These are working translations; importing them does not establish expert
+approval. Assessment and proposed-change columns are not imported. Review and
+approval are required before a new release. Existing releases remain unchanged.
+The converter preserves existing concept URIs and emits French literals with
+`@fr`. French columns are optional for older CSV files; when present, empty
+French fields produce warnings. `concept_id` is retained for matching and does
+not replace existing RDF identifiers.

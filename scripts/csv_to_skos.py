@@ -26,6 +26,8 @@ class Concept:
     definition_it: str
     category: str
     local_name: str
+    label_fr: str = ""
+    definition_fr: str = ""
 
 
 HEADER_ALIASES = {
@@ -36,6 +38,8 @@ HEADER_ALIASES = {
     # The working CSV currently contains the typo "prefeLabel".
     "label_it": {"skos:preflabel@it", "skos:prefelabel@it"},
     "definition_it": {"skos:definition@it"},
+    "label_fr": {"skos:preflabel@fr"},
+    "definition_fr": {"skos:definition@fr"},
     # Each row contains its broader/top-level category despite the current header name.
     "category": {"skos:hastopconcept", "skos:broader"},
 }
@@ -53,6 +57,8 @@ def resolve_columns(fieldnames: list[str]) -> dict[str, str]:
 
     for logical_name, aliases in HEADER_ALIASES.items():
         matches = [normalized[alias] for alias in aliases if alias in normalized]
+        if not matches and logical_name in {"label_fr", "definition_fr"}:
+            continue
         if not matches:
             expected = ", ".join(sorted(aliases))
             raise ValueError(
@@ -174,6 +180,11 @@ def read_concepts(input_path: Path) -> tuple[list[Concept], list[str]]:
                 warnings.append(
                     f"row {row_number} ({values['label_en']}): missing Italian definition"
                 )
+            for field, description in (("label_fr", "preferred label"), ("definition_fr", "definition")):
+                if field in columns and not values[field]:
+                    warnings.append(
+                        f"row {row_number} ({values['label_en']}): missing French {description}"
+                    )
             if not values["term_source"]:
                 warnings.append(
                     f"row {row_number} ({values['label_en']}): missing term source"
@@ -221,9 +232,15 @@ def build_turtle(
         if concept.label_it:
             labels.append(turtle_literal(concept.label_it, "it"))
 
+        if concept.label_fr:
+            labels.append(turtle_literal(concept.label_fr, "fr"))
+
         definitions = [turtle_literal(concept.definition_en, "en")]
         if concept.definition_it:
             definitions.append(turtle_literal(concept.definition_it, "it"))
+
+        if concept.definition_fr:
+            definitions.append(turtle_literal(concept.definition_fr, "fr"))
 
         properties: list[tuple[str, list[str]]] = []
         if concept.term_source or concept.definition_source:
